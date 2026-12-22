@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Temperature</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="uplot.css">
+<link rel="stylesheet" href="style.css">
+<script src="uplot.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="name">Temperature</h1>
+    <label id="picker" hidden>Sensor <select id="sensor"></select></label>
+  </header>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="content" hidden>
+    <p class="now"><span id="current"></span> <span id="age" class="muted"></span></p>
+    <section class="card">
+      <div class="ranges" id="ranges" role="group" aria-label="Period">
+        <button data-range="day">Day</button>
+        <button data-range="week">Week</button>
+        <button data-range="month">Month</button>
+        <button data-range="year">Year</button>
+        <button data-range="all">All</button>
+      </div>
+      <dl class="stats">
+        <div><dt>Lowest</dt><dd id="low"></dd></div>
+        <div><dt>Average</dt><dd id="mean"></dd></div>
+        <div><dt>Highest</dt><dd id="high"></dd></div>
+      </dl>
+      <div id="chart"></div>
+      <p id="caption" class="muted small"></p>
+    </section>
+    <h2>Last 14 days</h2>
+    <section class="card">
+      <table>
+        <thead><tr><th>Day</th><th>Lowest</th><th>Average</th><th>Highest</th></tr></thead>
+        <tbody id="days"></tbody>
+      </table>
+    </section>
+    <p><a id="download" download>Download all readings (CSV)</a></p>
+  </div>
+  <noscript><p class="problem">This page needs JavaScript to draw the chart.</p></noscript>
+</main>
+</body>
+</html>

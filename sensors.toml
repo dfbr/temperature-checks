@@ -1,0 +1,4 @@
+# Names shown on the site, by CSV file name (without .csv). Files not listed here get a name
+# made from the file name. To change this on the Pi only, put a sensors.toml like this one
+# next to the CSV files; its lines win.
+raspberryPiZeroTemp = "Raspberry Pi processor"

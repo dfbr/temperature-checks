@@ -1,0 +1,31 @@
+/* Same look as the Pi's status page (pi-index) */
+:root { --bg:#f6f6f4; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0; --accent:#2f6fde; --band:#2f6fde2e; --crit:#b93232; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141518; --card:#1d1f23; --text:#ececec; --muted:#9a9aa0;
+  --line:#2c2e33; --accent:#6d9cf0; --band:#6d9cf038; --crit:#f08a8a; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 17px; margin: 28px 0 10px; }
+a { color: var(--accent); } .muted { color: var(--muted); } .small { font-size: 12.5px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.now { margin: 4px 0 16px; } #current { font-size: 48px; font-weight: 600; line-height: 1.2; margin-right: 8px; }
+.problem { color: var(--crit); border-left: 4px solid var(--crit); padding: 8px 12px; background: var(--card); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.ranges { display: flex; flex-wrap: wrap; gap: 6px; }
+button, select { font: inherit; padding: 6px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 16px 0; }
+.stats dt { font-size: 12.5px; color: var(--muted); } .stats dd { margin: 0; font-size: 18px; font-weight: 600; }
+.stats span { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+#chart { position: relative; min-height: 320px; } #caption { margin: 8px 0 0; }
+.uplot, .uplot * { font-family: inherit; }
+.u-cursor-x { border-color: var(--muted) !important; } .u-cursor-y { display: none; }
+.tip { position: absolute; z-index: 2; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 7px;
+  box-shadow: 0 2px 8px #0003; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+.tip b { display: block; font-size: 15px; } .tip span { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px 6px 0; text-align: left; } td { border-top: 1px solid var(--line); }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+@media (max-width: 30rem) { .ranges button { flex: 1; padding-inline: 4px; } .stats { gap: 8px 24px; } }
